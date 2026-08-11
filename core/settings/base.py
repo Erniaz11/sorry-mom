@@ -3,6 +3,7 @@ from pathlib import Path
 from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
 from core.settings.jazzmin import JAZZMIN_SETTINGS
+from datetime import timedelta
 
 load_dotenv()
 
@@ -40,6 +41,7 @@ LIBRARY_APPS = [
     'django_ckeditor_5',
     'modeltranslation',
     "corsheaders",
+    'rest_framework_simplejwt.token_blacklist',
 ]
 
 INSTALLED_APPS = [
@@ -179,4 +181,23 @@ CKEDITOR_5_CONFIGS = {
     'minimal': {
         'toolbar': ['bold', 'italic', 'link'],
     },
+}
+
+
+AUTH_USER_MODEL ="testapp.CustomUser"
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    )
+}
+
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),  # Access-токен живёт 15 минут
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),     # Refresh-токен живёт 7 дней
+    
+    'ROTATE_REFRESH_TOKENS': True,          # При обновлении access выдается новый refresh
+    'BLACKLIST_AFTER_ROTATION': True,       # Старый refresh сразу уходит в блэклист
 }
